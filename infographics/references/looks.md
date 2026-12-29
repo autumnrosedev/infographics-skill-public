@@ -1,0 +1,40 @@
+# Looks, palette and type
+Read when you pick a look, build palette tokens, set type, contrast and icons. Moved here from SKILL.md without changing the rules: Step 2, the Look library, the sticker pastel tokens and Step 0 item 8.
+
+## Look library (pick one per diagram, use discretion, invent new ones when a topic calls for it)
+Let the topic decide the look, the way a varied set of explainer infographics does. Each look has its own light and dark version and its own fonts (Google Fonts load in published artifacts: rotate among Inter, Archivo, Plus Jakarta Sans, Space Grotesk, Poppins, with JetBrains Mono for code).
+- Dark neon terminal: protocols, security, networking, APIs. Near black canvas (#070B14) with a dot grid, glowing colored arrows (drop shadow glow in dark only), monospace packets for parameters, a command prompt line above the title. Light version: pale blueprint (#F7FAFC) with deeper hues. Default theme dark.
+- Pastel rows (the one sheeter look): guides, use cases and examples. White card, each row its own pastel tint with an icon and bold label on the left, a mini diagram in the middle, a headline plus 2 or 3 icon lines on the right, ink outlined pills with hard shadows, a green accent bar and a pill highlighted title. See Default format for guides for the full rules.
+- Split poster: versus. Two halves tinted in each brand's own hue, a center spine of row labels with small icons, a VS medallion, a solid verdict band at the bottom. Dark version: deep tints of the same hues.
+- Transit map: flows with many inputs and outcomes, handoffs, routing. White map with a faint grid, thick colored lines, round stations, an interchange capsule, a dark sign band header, a map key. Dark version: night map (#14161B).
+- Black mind map: sprawling concept maps. Black canvas, a central node, curved branches in distinct hues, leaf chips. Light version: paper white with the same branch hues. Default theme dark.
+- Bright poster grid: tool lists. Solid color block tiles, big logos, bold display font.
+- Blueprint: architectures and systems. Blue grid paper, white line work, small technical labels.
+- Sticker pastel: friendly concept explainers and card flows. Cream canvas with rounded corners, pastel tints with a darker border of the same hue, sticker pill labels with a hard offset shadow on the top edge of each card, a green accent bar beside a bold geometric sans title, flat two tone icons, numbered badges and dashed arrows. Its tokens are below.
+
+## Sticker pastel tokens (for that look only, adapt freely)
+- Canvas #FBFAF6, ink (text and outlines) #1B1B2F, accent bar #3BB78F.
+- Card tints with matching borders: mint #D8F5E3 / #2E9E6B, sky #DCEBFF / #3B7DDD, lavender #E6DEFF / #7A5AE0, peach #FFE6D0 / #E8893A, butter #FFF3C4 / #D9A300, blush #FFDDE5 / #D9506F.
+- Outline 2px ink, card radius 14px, pill labels with a 3px hard offset shadow in ink, dashed connectors (6 on, 4 off) with arrowheads.
+- Font: Inter (or the closest available bold sans), title about 28px bold, label 14px bold, caption 12px.
+- Title in this look: highlight the key phrase in a colored pill, for example "7 Key [Load Balancer Use Cases]".
+- Dark version of this look: canvas #0B1530, ink #EAF0FF, accent #4DF0B5, neon hues mint #4DF0B5, sky #5AB0FF, lavender #A78BFF, peach #FFA94D, butter #FFD84D, blush #FF7A9C, with card tints at about 13 percent of the hue over navy and navy text on the filled pills.
+- Within one diagram, keep each concept on the same color every time it appears. Across diagrams, vary the palette when the topic calls for it.
+
+## Step 2: Apply the chosen look
+- Canvas, title treatment, labels, connectors and fonts come from the look picked in Step 0 (see Look library). Do not fall back to the sticker pastel look out of habit.
+- Color coding: one hue per meaning, reused everywhere that meaning appears in the diagram, and explained in a short key when hues carry meaning.
+- Palette recipe (this is how the look varies by topic yet stays harmonious): pick a seed hue from the topic, using the dominant brand color when there is one (otherwise a mood: security teal or blue, data violet or indigo, money green). Choose a harmony: analogous (plus or minus 30 degrees) for calm explainers, triadic (plus 120 and 240) when three groups must be clearly separate, complementary (plus 180) for versus. Use as many hues as the content needs. Each hue should mean something, and when hues carry meaning, label them directly or name them in a key. Build tokens in OKLCH with fixed lightness and chroma per role and only the hue rotating, so every hue contrasts about equally. Define light and dark from one token set with [data-theme]. Starting values, verify with a contrast check:
+```css
+:root{--bg:oklch(0.985 0.005 var(--h1));--card:oklch(0.955 0.035 var(--h1));--line:oklch(0.82 0.07 var(--h1));--accent:oklch(0.62 0.16 var(--h1));--ink-card:oklch(0.32 0.08 var(--h1));--ink:oklch(0.24 0.02 260)}
+[data-theme="dark"]{--bg:oklch(0.20 0.045 260);--card:oklch(0.27 0.05 var(--h1));--line:oklch(0.42 0.08 var(--h1));--accent:oklch(0.75 0.14 var(--h1));--ink-card:oklch(0.90 0.04 var(--h1));--ink:oklch(0.94 0.01 260)}
+```
+Dark is not the light palette with lightness flipped: give dark cards a little more chroma so they do not turn muddy, and shift the hue a few degrees if it looks dull. Sanity check against Radix Colors roles: card fill is step 3, border step 6 or 7, badges and arrows step 9, card text step 11 or 12.
+- Contrast (WCAG 2.2 AA), checked in both themes: normal text 4.5 to 1, large text (about 24px, or 18.66px bold) 3 to 1, icons, logos and connectors 3 to 1 against what is next to them. Common failures: light grey or same hue mid tone text on pastel cards, and dark logos (GitHub, Vercel) that vanish on navy. Fix by using the logo's other theme variant or by putting the logo on a small white rounded tile.
+- Icons: one consistent style per graphic, from any family that fits the look. A good match for the sticker and illustrated references is Phosphor duotone (the @phosphor-icons/core npm package), or any outline set drawn with a 2px ink stroke and filled with the row tint. Hand built SVG shapes are welcome too, as long as the whole graphic shares one stroke weight and one fill logic. Plain outline icons on a flat pastel can look thin next to illustrated references, so add a tint fill or a small two tone detail.
+- Spacing: even grid, generous padding. Alignment matters more than decoration. Labels never sit on top of lines or arrowheads.
+- Text: minimum 12px rendered on a phone width, high contrast against its background, never over busy art. Text on a filled accent shape uses an on accent color token that flips between themes.
+- Type scale starting points on a 1080px canvas (adjust to the look): title 44 to 56px at 800, panel headings 20 to 24px at 700, node labels 14 to 16px at 600, captions 12 to 13px at 500 (the floor, never for anything the reader must read). Default pairing Space Grotesk for headings, Inter for body, JetBrains Mono for code, API names and commands. Vary by topic: Inter alone for clean corporate, DM Sans with Fira Code for softer, Space Grotesk with Space Mono for strongly technical. Use tabular numbers for aligned figures. Load fonts with a Google Fonts link plus a system fallback stack, and wait for document.fonts.ready before measuring or screenshotting. A font that is named in the CSS but never loaded or embedded is a failure, because the page silently falls back to a generic system font and the look is lost. When the render sandbox cannot reach Google Fonts, embed the needed latin woff2 weights from the @fontsource npm packages as base64 in the page, so the measured geometry, the PNGs and the MP4 match what viewers see.
+
+## Step 0 items moved here
+8. Pick the look from the Look library to match the topic, and a title treatment that belongs to that look (a pill highlight suits sticker pastel, a command prompt line suits dark neon, a sign band suits a transit map, a VS medallion suits a split poster).

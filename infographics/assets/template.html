@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITLE</title>
+<!-- Shell only: tokens, theme toggle, design log, font embed placeholder.
+     No layout, no look, no colors beyond neutral. The look and palette are chosen per topic. -->
+
+<!-- FONT EMBED: replace this block with @font-face rules whose src is a base64 woff2 data URI
+     (from the @fontsource packages), one rule per family and weight the page names.
+     Every font named in the CSS must be loaded or embedded. -->
+<style id="font-embed">
+/* @font-face { font-family: "Name"; font-weight: 700; font-display: block; src: url(data:font/woff2;base64,...) format("woff2"); } */
+</style>
+
+<style id="tokens">
+:root {
+  /* neutral starting tokens. Replace them with the palette built for the topic (see references/looks.md). */
+  --bg: #f4f4f4;
+  --card: #ffffff;
+  --line: #d0d0d0;
+  --accent: #6b6b6b;
+  --ink-card: #2a2a2a;
+  --ink: #1a1a1a;
+  --on-accent: #ffffff;
+  --canvas-w: 1080px;
+  --font-heading: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+}
+[data-theme="dark"] {
+  --bg: #161616;
+  --card: #222222;
+  --line: #3c3c3c;
+  --accent: #a0a0a0;
+  --ink-card: #e6e6e6;
+  --ink: #f2f2f2;
+  --on-accent: #111111;
+}
+html { background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+body { margin: 0; padding: 16px; }
+
+/* page chrome: the toggle row. Not part of the layout of the graphic. */
+.chrome { display: flex; gap: 8px; align-items: center; justify-content: space-between; max-width: var(--canvas-w); margin: 0 auto 12px; }
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.toggle button { font: 600 12px var(--font-body); padding: 6px 12px; border: 0; background: var(--card); color: var(--ink); cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+#canvas { max-width: var(--canvas-w); margin: 0 auto; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.no-motion *, .no-motion *::before, .no-motion *::after { animation: none !important; }
+</style>
+</head>
+<body>
+<div class="chrome">
+  <div class="toggle" role="group" aria-label="Theme">
+    <button type="button" data-set-theme="light" aria-pressed="true">Light</button>
+    <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+  </div>
+</div>
+
+<main id="canvas" data-canvas>
+  <!-- BUILD THE GRAPHIC HERE. The shell holds no layout. -->
+</main>
+
+<!-- Design log: fill every key before publishing. The next diagram's variety check reads it.
+     keys: topic, subtopics, layout, look, palette, font, default_theme, phone_strategy,
+           concepts_considered (three candidates and the pick), floor_check (items 1 to 9 as pass, fail or not_checked, with a reason for any not_checked), motion -->
+<script type="application/json" id="design-log">{}</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var q = new URLSearchParams(location.search);
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    document.querySelectorAll('[data-set-theme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setTheme === t)); });
+  }
+  document.querySelectorAll('[data-set-theme]').forEach(function (b) { b.addEventListener('click', function () { setTheme(b.dataset.setTheme); }); });
+  if (q.has('theme')) setTheme(q.get('theme'));
+  if (q.has('static')) root.classList.add('no-motion');
+})();
+</script>
+</body>
+</html>
